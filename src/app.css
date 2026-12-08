@@ -1,0 +1,53 @@
+/* Gere com `npm run css` (sai em assets/css/app.css, que é comitado). */
+@import "tailwindcss";
+@import "../assets/css/tema.css";
+@import "./molde.css";
+
+@source "../index.html";
+@source "../docs/index.html";
+@source "../assets/js";
+
+/* A divisória é sombra interna para não tirar largura da coluna. */
+@utility divisoria-previa {
+  box-shadow: inset 0 1px 0 var(--border);
+  @media (width >= 48rem) {
+    box-shadow: inset 1px 0 0 var(--border);
+  }
+}
+
+@layer components {
+  /* Branca nos dois temas para o código continuar legível por leitores. */
+  .placa-qr {
+    background-color: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08);
+  }
+  [data-theme=dark] .placa-qr {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.16);
+  }
+  .placa-qr canvas,
+  .placa-qr img {
+    image-rendering: pixelated;
+  }
+  .placa-qr:not(:disabled) {
+    cursor: zoom-in;
+  }
+}
+
+@layer components {
+  /* Menus da linha do histórico: separador na largura do menu e item destrutivo (DropdownMenuItem variant=destructive). */
+  .menu > .menu-separador {
+    margin: 0.25rem -0.25rem;
+  }
+  .menu > button[data-destrutivo],
+  .menu > button[data-destrutivo] svg {
+    color: var(--acao-perigosa);
+  }
+  .menu > button[data-destrutivo]:is(:hover, :focus-visible) {
+    background-color: color-mix(in oklab, var(--acao-perigosa) 12%, transparent);
+  }
+  /* Com erro no campo, a dica reservada sai (o erro ocupa a mesma linha). */
+  .campo-bloco:has(> .erro-campo:not(:empty)) > .dica {
+    display: none;
+  }
+}
